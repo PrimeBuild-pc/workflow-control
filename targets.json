@@ -1,5 +1,11 @@
 {
-  "maintenance": {},
+  "maintenance": {
+    "TweakHub": {
+      "number": 59,
+      "head": "cf97f50cfcf8e63bb4c8a0149ca922607abbfb1e",
+      "base": "974c9da8e6212cb34c40959047a56e572d843ddc"
+    }
+  },
   "rulesets": {
     "LightCrosshair": 27840485,
     "TweakHub": 27840486,
