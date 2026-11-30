@@ -1,5 +1,11 @@
 {
-  "maintenance": {},
+  "maintenance": {
+    "ThreadPilot": {
+      "number": 142,
+      "head": "700293a28fd31b325f386c418caa47becf90d30f",
+      "base": "1fede0d7d37e667422ba8bc093bf8f5e38e58665"
+    }
+  },
   "rulesets": {
     "LightCrosshair": 27840485,
     "TweakHub": 27840486,
