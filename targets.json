@@ -1,11 +1,5 @@
 {
-  "maintenance": {
-    "SockTuner": {
-      "number": 85,
-      "head": "e77998f6a6f096859238d6c5fbd34098312b4472",
-      "base": "7228373a088f4f8eb741bf0a9ecd1b4d4a82c5fe"
-    }
-  },
+  "maintenance": {},
   "rulesets": {
     "LightCrosshair": 27840485,
     "TweakHub": 27840486,
