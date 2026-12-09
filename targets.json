@@ -1,9 +1,9 @@
 {
   "maintenance": {
     "SockTuner": {
-      "number": 92,
-      "head": "5928fba96cd167e557137600a727cc09d63d6315",
-      "base": "caa27a8bbbc942cd3b1cebc3a3f256c3779a13d0"
+      "number": 111,
+      "head": "e0854566a55ec7f0334a962cf7f3e76cebdba76b",
+      "base": "1a9e9deff78b1802fe0fc5d8ba1e25889b2c07b1"
     }
   },
   "rulesets": {
