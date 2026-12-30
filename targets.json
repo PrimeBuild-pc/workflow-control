@@ -1,21 +1,5 @@
 {
-  "maintenance": {
-    "ThreadPilot": {
-      "number": 294,
-      "head": "836346c318c28d76e4872437714ace5c385cd9bd",
-      "base": "d1626fa4004711636ece73e91849e92c4c84b6a9"
-    },
-    "TweakHub": {
-      "number": 188,
-      "head": "e56213dbf6f3168a278b9228d9d142899e9bb837",
-      "base": "a9cdcf921fc295fe7d3d2965c9154636470db285"
-    },
-    "ZapTweaks": {
-      "number": 29,
-      "head": "3e575e89bf67d6f0bd185798289ba967602e5cba",
-      "base": "6e4eab500a8f2844fc9cdaa57cf802e2f8b5d3ca"
-    }
-  },
+  "maintenance": {},
   "rulesets": {
     "LightCrosshair": 27840485,
     "TweakHub": 27840486,
