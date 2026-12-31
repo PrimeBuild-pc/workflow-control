@@ -1,5 +1,10 @@
 {
   "maintenance": {
+    "SockTuner": {
+      "number": 174,
+      "head": "0965c2ef270fe2970e10c2f6725a6ca77ad15f49",
+      "base": "0ed2e7d9956349e04fd135c2e35571702b128f36"
+    },
     "ThreadPilot": {
       "number": 319,
       "head": "75b317c615b4a637793f195635ff0c09adc3d093",
