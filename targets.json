@@ -1,9 +1,9 @@
 {
   "maintenance": {
     "ThreadPilot": {
-      "number": 316,
-      "head": "88555e63a7ac83500c40d94ad8a7bc9f7d594d20",
-      "base": "8a67d0f17c4bf0fb32bc0520a21b7528a8cc0816"
+      "number": 276,
+      "head": "47d72007366f7c48ee47c64fe9ccf1b70cf51a47",
+      "base": "4047243a03a408c4f28ccdd17c0cabf7dd8e9214"
     }
   },
   "rulesets": {
