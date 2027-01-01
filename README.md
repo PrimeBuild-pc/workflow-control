@@ -42,4 +42,6 @@ The controller stores one private GitHub App key in the `merge-control` environm
 
 The app is separate from the PadForge pilot. Its only bypass is the per-repository update lock while merging a pull request. Independent PR and GitHub Actions rules still apply. Each lock has to be confirmed before its ID is recorded in `targets.json`. Legacy independent-review rules should be migrated only after verifying the equivalent path.
 
+GitHub can regenerate the test merge under a new SHA. The commit CI recorded is accepted only if its tree and both parents (base, head) match the current test merge; the same rule applies if it is regenerated again before merging.
+
 Run `node --test scripts/verification.test.mjs` to check the verifier with synthetic GitHub responses.

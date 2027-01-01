@@ -35,6 +35,14 @@ export function createClient(token) {
   };
 }
 
+// GitHub can regenerate a test merge under a new SHA. It stands for the tested one only
+// when the tree and both parents are identical.
+async function assertSameMerge(get, commitSha, { base, head, tree }) {
+  const commit = await get(`git/commits/${commitSha}`);
+  assert.deepEqual(commit.parents.map(parent => parent.sha), [base, head], 'Wrong test merge parents.');
+  assert.equal(commit.tree.sha, tree, 'Test merge contents differ from the current ones.');
+}
+
 export async function verifyPullRequest(request, { repository, number, head, base, maintenance, releaseVersion }, approvedMaintenance = {}) {
   assert.ok(Object.hasOwn(targets, repository), 'Repository is not in the rollout.');
   assert.match(number, /^[1-9][0-9]*$/u);
@@ -111,13 +119,17 @@ export async function verifyPullRequest(request, { repository, number, head, bas
     assert.equal(matching.length, 1, `Expected exactly one Actions job named ${name}.`);
     assert.equal(matching[0].conclusion, 'success', `Required CI job ${name} did not pass.`);
   }
-  const name = `verified-merge-${merge.sha}-${run.run_attempt}`;
-  const { artifacts } = await get(`actions/runs/${run.id}/artifacts?name=${name}`);
-  assert.equal(artifacts.filter(artifact => artifact.name === name && !artifact.expired).length, 1,
-    'CI did not record the exact test merge for this attempt.');
+  const { artifacts, total_count: totalArtifacts } = await get(`actions/runs/${run.id}/artifacts?per_page=100`);
+  assert.equal(artifacts.length, totalArtifacts, 'The workflow artifact list is incomplete.');
+  const receipt = new RegExp(`^verified-merge-([a-f0-9]{40})-${run.run_attempt}$`, 'u');
+  const receipts = artifacts.filter(artifact => !artifact.expired && receipt.test(artifact.name));
+  assert.equal(receipts.length, 1, 'CI did not record the exact test merge for this attempt.');
+  const tested = receipt.exec(receipts[0].name)[1];
+  const expected = { base, head, tree: merge.tree.sha };
+  if (tested !== merge.sha) await assertSameMerge(get, tested, expected);
   const latest = await snapshot();
-  assert.equal(latest.merge_commit_sha, merge.sha, 'Test merge changed during verification.');
-  return { prefix, pull, repository, number, head, base, merge: merge.sha, tree: merge.tree.sha, run: run.id, release };
+  if (latest.merge_commit_sha !== merge.sha) await assertSameMerge(get, latest.merge_commit_sha, expected);
+  return { prefix, pull, repository, number, head, base, merge: tested, tree: merge.tree.sha, run: run.id, release };
 }
 
 export async function mergeVerified(request, verified, { rulesetId, appId }) {
@@ -149,7 +161,9 @@ export async function mergeVerified(request, verified, { rulesetId, appId }) {
   assert.equal(pr.base.sha, base);
   assert.equal(branch.commit.sha, base);
   assert.equal(pr.head.sha, head);
-  assert.equal(pr.merge_commit_sha, merge);
+  if (pr.merge_commit_sha !== merge) {
+    await assertSameMerge(path => request(`${prefix}/${path}`), pr.merge_commit_sha, { base, head, tree });
+  }
   const result = await request(`${prefix}/${pull}/merge`, {
     method: 'PUT',
     body: { sha: head, merge_method: 'squash' },
